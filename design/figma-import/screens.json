@@ -1,0 +1,69 @@
+{
+  "page": "Fixi — Interface (copie pixel-perfect)",
+  "source": "docs/screenshots (captures JavaFX réelles, 1x, générées par ma.fixi.dev.ScreenshotTour)",
+  "sections": [
+    {
+      "name": "1 · Authentification",
+      "screens": [
+        {"file": "01-login.png", "title": "Connexion"},
+        {"file": "02-register.png", "title": "Inscription"},
+        {"file": "02b-register-errors.png", "title": "Inscription — erreurs de saisie"}
+      ]
+    },
+    {
+      "name": "2 · Espace client",
+      "screens": [
+        {"file": "03-client-home.png", "title": "Accueil client"},
+        {"file": "04-search.png", "title": "Rechercher des artisans"},
+        {"file": "05-artisan-profile.png", "title": "Profil de l'artisan"},
+        {"file": "06-requests.png", "title": "Mes demandes"},
+        {"file": "06b-request-to-validate.png", "title": "Demande à valider"},
+        {"file": "06c-confirm-dialog.png", "title": "Confirmation de fin de travaux"},
+        {"file": "07-new-request.png", "title": "Nouvelle demande"},
+        {"file": "07b-new-request-errors.png", "title": "Nouvelle demande — erreurs"},
+        {"file": "08-messages.png", "title": "Messages"},
+        {"file": "09-profile.png", "title": "Mon profil (client)"}
+      ]
+    },
+    {
+      "name": "3 · Espace artisan",
+      "screens": [
+        {"file": "10-artisan-dashboard.png", "title": "Tableau de bord artisan"},
+        {"file": "11-artisan-requests.png", "title": "Demandes reçues"},
+        {"file": "12-agenda-placeholder.png", "title": "Mon agenda (itération suivante)"}
+      ]
+    },
+    {
+      "name": "4 · Administration",
+      "screens": [
+        {"file": "13-admin-trades.png", "title": "Métiers"},
+        {"file": "13b-admin-edit.png", "title": "Métiers — modification"}
+      ]
+    },
+    {
+      "name": "5 · Portail opérateur",
+      "screens": [
+        {"file": "14-operator-overview.png", "title": "Vue d'ensemble — indicateurs clés"},
+        {"file": "14b-operator-overview-middle.png", "title": "Vue d'ensemble — graphiques"},
+        {"file": "14c-operator-overview-bottom.png", "title": "Vue d'ensemble — entonnoir et villes"},
+        {"file": "14d-operator-chart-hover.png", "title": "Vue d'ensemble — survol d'un graphique"},
+        {"file": "14e-operator-advanced-filters.png", "title": "Filtres avancés (dialogue)"},
+        {"file": "14f-operator-overview-filtered.png", "title": "Vue d'ensemble — filtres appliqués"},
+        {"file": "15-operator-activity.png", "title": "Interventions — filtres avancés"},
+        {"file": "15b-operator-activity-detail.png", "title": "Interventions — fiche détaillée"},
+        {"file": "16-operator-exports.png", "title": "Exports et rapports"},
+        {"file": "16b-operator-exports-history.png", "title": "Exports — documents générés"},
+        {"file": "16c-operator-exports-history-list.png", "title": "Exports — historique"},
+        {"file": "17-operator-profile.png", "title": "Mon profil (opérateur)"}
+      ]
+    },
+    {
+      "name": "6 · Portail opérateur — fenêtre minimale 1100 × 720",
+      "screens": [
+        {"file": "min/14-operator-overview-1100.png", "title": "Vue d'ensemble (2 colonnes)"},
+        {"file": "min/14c-operator-overview-bottom-1100.png", "title": "Vue d'ensemble — cartes empilées"},
+        {"file": "min/15-operator-activity-1100.png", "title": "Interventions — filtres en dialogue"}
+      ]
+    }
+  ]
+}

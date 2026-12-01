@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Portail opérateur : vue d'ensemble (indicateurs et graphiques).
+     Interface seule : les chiffres viennent de ma.fixi.view.operator.OpsDataset.
+     Contrôleur : ma.fixi.controller.OpsOverviewController -->
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ma.fixi.controller.OpsOverviewController" fitToWidth="true" hbarPolicy="NEVER"
+            fx:id="scroll">
+    <VBox styleClass="page-content" spacing="18">
+        <VBox fx:id="toolbar" spacing="10" styleClass="ops-toolbar"/>
+        <FlowPane fx:id="chipsRow" hgap="8" vgap="8" styleClass="ops-chips-row"/>
+        <GridPane fx:id="kpiGrid" hgap="16" vgap="16"/>
+        <StackPane fx:id="rowA"/>
+        <StackPane fx:id="rowB"/>
+        <StackPane fx:id="rowC"/>
+    </VBox>
+</ScrollPane>

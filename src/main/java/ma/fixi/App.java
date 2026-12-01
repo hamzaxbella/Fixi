@@ -24,7 +24,8 @@ public class App extends Application {
         loadFonts();
         ServiceConfig.install();
 
-        Scene scene = new Scene(new StackPane(), 1320, 840);
+        double[] size = windowSize();
+        Scene scene = new Scene(new StackPane(), size[0], size[1]);
         Navigator.init(stage, scene);
         stage.setTitle("Fixi");
         var icon = ma.fixi.view.component.Images.load(ma.fixi.view.component.Images.LOGO);
@@ -41,6 +42,16 @@ public class App extends Application {
         if (screenshotDir != null && !screenshotDir.isBlank()) {
             new ma.fixi.dev.ScreenshotTour(scene, java.nio.file.Path.of(screenshotDir)).start();
         }
+    }
+
+    /** Taille de la fenêtre : 1320 × 840 par défaut, ou {@code FIXI_WINDOW_SIZE=1100x720} (vérifications d'affichage). */
+    private static double[] windowSize() {
+        String env = System.getenv("FIXI_WINDOW_SIZE");
+        if (env != null && env.matches("\\d{3,4}x\\d{3,4}")) {
+            String[] parts = env.split("x");
+            return new double[]{Math.max(1100, Double.parseDouble(parts[0])), Math.max(720, Double.parseDouble(parts[1]))};
+        }
+        return new double[]{1320, 840};
     }
 
     /** Charge la police Plus Jakarta Sans fournie dans src/main/resources/fonts. */

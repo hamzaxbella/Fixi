@@ -73,6 +73,11 @@ public class LoginController {
     }
 
     @FXML
+    private void fillOperator() {
+        fill("operateur@fixi.ma");
+    }
+
+    @FXML
     private void fillAdmin() {
         fill("admin@fixi.ma");
     }

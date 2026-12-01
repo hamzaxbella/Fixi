@@ -27,7 +27,12 @@ public enum Route {
     // Administration
     ADMIN_TRADES("admin-trades.fxml", "Métiers", "Ajoutez, modifiez ou désactivez les métiers proposés aux clients", "fth-tool"),
     ADMIN_CITIES("placeholder.fxml", "Villes", "Villes couvertes par la plateforme", "fth-map-pin"),
-    ADMIN_ARTISANS("placeholder.fxml", "Validation des artisans", "Vérification des justificatifs", "fth-user-check");
+    ADMIN_ARTISANS("placeholder.fxml", "Validation des artisans", "Vérification des justificatifs", "fth-user-check"),
+
+    // Portail opérateur (interface seule : données de démonstration côté écran, aucun service ajouté)
+    OPS_OVERVIEW("ops-overview.fxml", "Pilotage de la plateforme", "Indicateurs clés et tendances de l'activité Fixi", "fth-bar-chart-2"),
+    OPS_ACTIVITY("ops-activity.fxml", "Interventions", "Explorez les demandes avec les filtres avancés", "fth-sliders"),
+    OPS_EXPORTS("ops-exports.fxml", "Exports et rapports", "Générez des documents à partager à partir des données filtrées", "fth-download");
 
     private final String fxml;
     private final String title;
@@ -46,6 +51,7 @@ public enum Route {
         return switch (role) {
             case ARTISAN -> List.of(ARTISAN_DASHBOARD, ARTISAN_REQUESTS, AGENDA, MESSAGES, PROFILE);
             case ADMINISTRATOR, SUPPORT -> List.of(ADMIN_TRADES, ADMIN_CITIES, ADMIN_ARTISANS, PROFILE);
+            case OPERATOR -> List.of(OPS_OVERVIEW, OPS_ACTIVITY, OPS_EXPORTS, PROFILE);
             case CLIENT -> List.of(HOME, SEARCH, REQUESTS, MESSAGES, PROFILE);
         };
     }
@@ -77,6 +83,8 @@ public enum Route {
         return switch (this) {
             case SEARCH -> "Rechercher";
             case ADMIN_ARTISANS -> "Validation";
+            case OPS_OVERVIEW -> "Vue d'ensemble";
+            case OPS_EXPORTS -> "Exports";
             default -> title;
         };
     }

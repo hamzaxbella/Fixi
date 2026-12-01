@@ -1,0 +1,134 @@
+{
+  "01-login.png": {
+    "sha256": "fd91f440fccd9d77739c34d1077c88277a2ef8beeb140cc55fee90a0ca1c20c6",
+    "size": "1320x840"
+  },
+  "02-register.png": {
+    "sha256": "821566262fc549da9fafecff478ebbeb259e11aa8a80f2efe2f347bc86c1976a",
+    "size": "1320x840"
+  },
+  "02b-register-errors.png": {
+    "sha256": "eb2e02e0c9087d8990805218c8563176a88cd773967a030acb8d0999411ee5d1",
+    "size": "1320x840"
+  },
+  "03-client-home.png": {
+    "sha256": "b266de688806c763d3aca740af4c82aa47a6b697da5e47e2ceed58d8e71d0633",
+    "size": "1320x840"
+  },
+  "04-search.png": {
+    "sha256": "3b5f8b9162c0ff759f98777b074465a3b7b338c7f8eb9aec5a6cdf78579cf3d7",
+    "size": "1320x840"
+  },
+  "05-artisan-profile.png": {
+    "sha256": "77f36754d5a6d90a12c61d1c1d1caf3bde4b4cbeb21830290fc751ec1fe30f5c",
+    "size": "1320x840"
+  },
+  "06-requests.png": {
+    "sha256": "1215acd250afae64ef04901b85b0e4edee72349aeb698bcb99550d32009a9406",
+    "size": "1320x840"
+  },
+  "06b-request-to-validate.png": {
+    "sha256": "392f71b0b0d774c7e66ba025422e8db84554e2bddd6efc33d59e275784dde565",
+    "size": "1320x840"
+  },
+  "06c-confirm-dialog.png": {
+    "sha256": "03857cfada4329dec79ba17a8d49cfdfdcc45ae88b284d0885ac9e934da8617b",
+    "size": "1320x840"
+  },
+  "07-new-request.png": {
+    "sha256": "eee3dc393b91fa758fc03b4157f8e66120837d1014f98a1f4e1a3d9b90f02bd4",
+    "size": "1320x840"
+  },
+  "07b-new-request-errors.png": {
+    "sha256": "5cbdd1c439d530bb8ae88457f727e452138b0924c214dc875516f0a1c17d7370",
+    "size": "1320x840"
+  },
+  "08-messages.png": {
+    "sha256": "5c89d38a2878f6b6088f1d8fba1d599911636031ffb2938bb903fc841b433dcc",
+    "size": "1320x840"
+  },
+  "09-profile.png": {
+    "sha256": "e04927a4a5be67896e4e0520a28c5dbbb1f63107eabec922662c4c8421d23578",
+    "size": "1320x840"
+  },
+  "10-artisan-dashboard.png": {
+    "sha256": "1c72e5f7b6f8f874bb48adcd3bc19773ccb6c3084f44576169749d14eb941ad8",
+    "size": "1320x840"
+  },
+  "11-artisan-requests.png": {
+    "sha256": "cef2d2c6ee08bad8bd6ce15553a2ca486e018c524937aeb48689a71eac7c6f8d",
+    "size": "1320x840"
+  },
+  "12-agenda-placeholder.png": {
+    "sha256": "eae20c1e089c93f204d908040d77076f50090db60f4f7797c8136755cd8667a2",
+    "size": "1320x840"
+  },
+  "13-admin-trades.png": {
+    "sha256": "8bc9ae7196d54119cc42cd79aebd31122e479c4110ab67cc075652a5f3d191a9",
+    "size": "1320x840"
+  },
+  "13b-admin-edit.png": {
+    "sha256": "ad20ee400971445a046c2ae657e6b81b88b715f521f47686139736940167954f",
+    "size": "1320x840"
+  },
+  "14-operator-overview.png": {
+    "sha256": "bc7f324897ec1242716e3a118043e6f5faea067943364c3d973f0e6b77829509",
+    "size": "1320x840"
+  },
+  "14b-operator-overview-middle.png": {
+    "sha256": "01b27a37da6e1c3dffba4eda061803050852c78f428554e6ee35b08e7cb0c5eb",
+    "size": "1320x840"
+  },
+  "14c-operator-overview-bottom.png": {
+    "sha256": "cb218fffb4c81f49bd90210cd7bb4a77ff0b2b88c3c0c231e7752deac45d92d7",
+    "size": "1320x840"
+  },
+  "14d-operator-chart-hover.png": {
+    "sha256": "fb6384437777d8a7a3762d3da4b1679a38f205436bc021ec097393e6ec70cf3b",
+    "size": "1320x840"
+  },
+  "14e-operator-advanced-filters.png": {
+    "sha256": "7d3d0ad5389d5e93c3d8a29ed75c54934090dadeba76827a631cd321bad1ce21",
+    "size": "1320x840"
+  },
+  "14f-operator-overview-filtered.png": {
+    "sha256": "8a3a316fe1c9b1a66aa9a344051f3a0578b1e22e1ad62901630f0d0a84691534",
+    "size": "1320x840"
+  },
+  "15-operator-activity.png": {
+    "sha256": "983c108e32cff573a0d1b75534515044136221911bc91f5bc72ba0b120f79023",
+    "size": "1320x840"
+  },
+  "15b-operator-activity-detail.png": {
+    "sha256": "44e03357dd86d8c44fa384d586bd5b0058e5e4c944f3f9f7a3e874e517adb6eb",
+    "size": "1320x840"
+  },
+  "16-operator-exports.png": {
+    "sha256": "e585c86dd5260fc4c022fcbc5f01d8e365453a52f1739784bbe73fa84de61c06",
+    "size": "1320x840"
+  },
+  "16b-operator-exports-history.png": {
+    "sha256": "cba54be60d06d3a35871b2fafc64fab1566374df49982751a85ec1066ac81523",
+    "size": "1320x840"
+  },
+  "16c-operator-exports-history-list.png": {
+    "sha256": "b7d00269268421a0409053cee90fa1ab668eac903edbfbb523b690366c7a549b",
+    "size": "1320x840"
+  },
+  "17-operator-profile.png": {
+    "sha256": "f50c6bd41f08a61cca936ada3f1b70505c6447e74258e1f0d364decfe5efd2bf",
+    "size": "1320x840"
+  },
+  "min/14-operator-overview-1100.png": {
+    "sha256": "842b0a932ab3c03189d607267c51c0add87dfcdd35da8725cae0689fce4973f9",
+    "size": "1100x720"
+  },
+  "min/14c-operator-overview-bottom-1100.png": {
+    "sha256": "7e05d39f979c5570ddb843e69c06519648c56f99db8104b13c7688cdfe2e23ae",
+    "size": "1100x720"
+  },
+  "min/15-operator-activity-1100.png": {
+    "sha256": "0e4bfd413512be46afbe120d4f7005cd94e606460a30e9e4e9fdb2d91ed500b4",
+    "size": "1100x720"
+  }
+}

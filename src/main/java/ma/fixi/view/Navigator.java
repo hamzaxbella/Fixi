@@ -49,6 +49,7 @@ public final class Navigator {
 
     public static void showLogin() {
         Session.end();
+        ma.fixi.view.operator.OpsState.reset();
         shell = null;
         history.clear();
         setRoot(load("login.fxml").root());

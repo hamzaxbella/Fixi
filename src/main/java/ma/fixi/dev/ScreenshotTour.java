@@ -60,7 +60,67 @@ public class ScreenshotTour {
                     (javafx.scene.control.TableView<Object>) scene.getRoot().lookup(".table-view");
             table.getSelectionModel().select(5);
         }));
+
+        // Portail opérateur (interface seule)
+        steps.add(new Step("14-operator-overview", () -> {
+            ma.fixi.view.operator.OpsState.reset();
+            ma.fixi.view.operator.OpsUi.forceExportDir(outputDir.resolve("exports"));
+            login("operateur@fixi.ma");
+        }));
+        steps.add(new Step("14b-operator-overview-middle", () -> scrollPage(0.55)));
+        steps.add(new Step("14c-operator-overview-bottom", () -> scrollPage(1.0)));
+        steps.add(new Step("14d-operator-chart-hover", () -> {
+            scrollPage(0.38);
+            var chart = (ma.fixi.view.chart.LineChartView) scene.getRoot().lookup(".viz-chart");
+            chart.previewHover(9);
+        }));
+        steps.add(new Step("14e-operator-advanced-filters", () -> {
+            Navigator.goTo(Route.OPS_OVERVIEW);
+            Platform.runLater(() -> click("Filtres avancés"));
+        }));
+        steps.add(new Step("14f-operator-overview-filtered", () -> {
+            var f = ma.fixi.view.operator.OpsState.filter();
+            f.setPeriod(ma.fixi.view.operator.OpsFilter.Period.LAST_365);
+            f.getCities().addAll(java.util.List.of("Casablanca", "Rabat"));
+            f.getUrgencies().add(ma.fixi.model.Urgency.URGENT);
+            f.setVerifiedOnly(true);
+            Navigator.goTo(Route.OPS_OVERVIEW);
+        }));
+        steps.add(new Step("15-operator-activity", () -> Navigator.goTo(Route.OPS_ACTIVITY)));
+        steps.add(new Step("15b-operator-activity-detail", () -> {
+            // Double-clic sur la première ligne du tableau.
+            var row = scene.getRoot().lookupAll(".table-row-cell").stream()
+                    .map(n -> (javafx.scene.control.TableRow<?>) n)
+                    .filter(r -> r.getItem() instanceof ma.fixi.view.operator.OpsRecord)
+                    .findFirst().orElseThrow();
+            row.fireEvent(new javafx.scene.input.MouseEvent(javafx.scene.input.MouseEvent.MOUSE_CLICKED,
+                    10, 10, 10, 10, javafx.scene.input.MouseButton.PRIMARY, 2,
+                    false, false, false, false, true, false, false, true, false, false, null));
+        }));
+        steps.add(new Step("16-operator-exports", () -> {
+            ma.fixi.view.operator.OpsState.setFilter(new ma.fixi.view.operator.OpsFilter());
+            Navigator.goTo(Route.OPS_EXPORTS);
+        }));
+        steps.add(new Step("16b-operator-exports-history", () -> {
+            for (var r : ma.fixi.view.operator.OpsExporter.Report.values()) {
+                for (var f : ma.fixi.view.operator.OpsExporter.Format.values()) {
+                    ma.fixi.view.operator.OpsUi.export(scene.getRoot(), r, f, null);
+                }
+            }
+            Navigator.goTo(Route.OPS_EXPORTS);
+            ma.fixi.view.component.Toast.success(scene.getRoot(), "8 documents générés dans le dossier d'export.");
+        }));
+        steps.add(new Step("16c-operator-exports-history-list", () -> scrollPage(1.0)));
+        steps.add(new Step("17-operator-profile", () -> Navigator.goTo(Route.PROFILE)));
     }
+
+    /** Fait défiler la page affichée (0 = haut, 1 = bas). */
+    private void scrollPage(double v) {
+        javafx.scene.control.ScrollPane sp = (javafx.scene.control.ScrollPane) scene.getRoot().lookup(".scroll-pane");
+        sp.layout();
+        sp.setVvalue(v);
+    }
+
 
     /** Clique le premier bouton visible portant ce texte. */
     private void click(String text) {

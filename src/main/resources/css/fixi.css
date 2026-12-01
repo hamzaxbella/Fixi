@@ -1548,3 +1548,458 @@
     -fx-background-radius: 8px;
     -fx-padding: 6px 10px;
 }
+
+/* =====================================================================
+   Portail opérateur : indicateurs, graphiques, filtres avancés, exports
+   Palette des séries (ordre fixe, jamais recyclée), validée contraste + daltonisme :
+   1 violet Fixi #5b25c9 · 2 orange #f47230 · 3 turquoise #00b894 · 4 jaune #f2a600 · 5 rose #ee7fac
+   Rampe ordonnée (entonnoir) : #b79ef0 → #9470e4 → #7646d8 → #5b25c9 → #3d158c
+   ===================================================================== */
+
+.viz-stroke-1 { -fx-stroke: #5b25c9; }
+.viz-stroke-2 { -fx-stroke: #f47230; }
+.viz-stroke-3 { -fx-stroke: #00b894; }
+.viz-stroke-4 { -fx-stroke: #f2a600; }
+.viz-stroke-5 { -fx-stroke: #ee7fac; }
+
+.viz-fill-1 { -fx-fill: #5b25c9; }
+.viz-fill-2 { -fx-fill: #f47230; }
+.viz-fill-3 { -fx-fill: #00b894; }
+.viz-fill-4 { -fx-fill: #f2a600; }
+.viz-fill-5 { -fx-fill: #ee7fac; }
+
+.viz-bg-1 { -fx-background-color: #5b25c9; }
+.viz-bg-2 { -fx-background-color: #f47230; }
+.viz-bg-3 { -fx-background-color: #00b894; }
+.viz-bg-4 { -fx-background-color: #f2a600; }
+.viz-bg-5 { -fx-background-color: #ee7fac; }
+
+.viz-ord-1 { -fx-background-color: #b79ef0; }
+.viz-ord-2 { -fx-background-color: #9470e4; }
+.viz-ord-3 { -fx-background-color: #7646d8; }
+.viz-ord-4 { -fx-background-color: #5b25c9; }
+.viz-ord-5 { -fx-background-color: #3d158c; }
+
+.viz-line {
+    -fx-stroke-width: 2px;
+    -fx-fill: transparent;
+    -fx-stroke-line-join: round;
+    -fx-stroke-line-cap: round;
+}
+
+.viz-line-thin {
+    -fx-stroke-width: 1.6px;
+    -fx-fill: transparent;
+    -fx-stroke-line-join: round;
+}
+
+.viz-area {
+    -fx-stroke: transparent;
+}
+
+.viz-area-1 {
+    -fx-fill: linear-gradient(to bottom, rgba(91, 37, 201, 0.14), rgba(91, 37, 201, 0.01));
+}
+
+.viz-marker {
+    -fx-stroke: white;
+    -fx-stroke-width: 2px;
+}
+
+.viz-marker-small {
+    -fx-stroke: white;
+    -fx-stroke-width: 1.5px;
+}
+
+.viz-grid {
+    -fx-stroke: #efebf7;
+    -fx-stroke-width: 1px;
+}
+
+.viz-baseline {
+    -fx-stroke: -fixi-border-strong;
+    -fx-stroke-width: 1px;
+}
+
+.viz-crosshair {
+    -fx-stroke: -fixi-text-subtle;
+    -fx-stroke-width: 1px;
+    -fx-stroke-dash-array: 3 3;
+}
+
+.viz-axis-label {
+    -fx-font-family: "Plus Jakarta Sans";
+    -fx-font-size: 11.5px;
+    -fx-fill: -fixi-text-subtle;
+}
+
+.viz-direct-label {
+    -fx-font-family: "Plus Jakarta Sans SemiBold";
+    -fx-font-size: 12px;
+    -fx-fill: -fixi-text-muted;
+}
+
+.viz-bar.hover {
+    -fx-fill: #3d158c;
+}
+
+.viz-legend {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -fixi-text-muted;
+}
+
+.viz-swatch {
+    -fx-background-radius: 3px;
+}
+
+.viz-swatch-line {
+    -fx-background-radius: 2px;
+}
+
+.viz-tooltip {
+    -fx-background-color: #1b1430;
+    -fx-background-radius: 10px;
+    -fx-padding: 10px 12px;
+    -fx-effect: dropshadow(gaussian, rgba(27, 20, 48, 0.25), 14, 0, 0, 4);
+}
+
+.viz-tooltip .label {
+    -fx-text-fill: white;
+    -fx-font-size: 12.5px;
+}
+
+.viz-tooltip .viz-tooltip-title {
+    -fx-font-family: "Plus Jakarta Sans SemiBold";
+    -fx-text-fill: #d9cff5;
+}
+
+.viz-tooltip .viz-tooltip-value {
+    -fx-font-family: "Plus Jakarta Sans";
+    -fx-font-weight: bold;
+}
+
+.viz-row-label {
+    -fx-font-family: "Plus Jakarta Sans Medium";
+    -fx-font-size: 13px;
+}
+
+.viz-row-value {
+    -fx-font-family: "Plus Jakarta Sans";
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.viz-row-share {
+    -fx-font-size: 12px;
+    -fx-text-fill: -fixi-text-subtle;
+}
+
+.viz-hbar {
+    -fx-background-radius: 0 4px 4px 0;
+}
+
+.viz-funnel-track .viz-hbar {
+    -fx-background-radius: 0 6px 6px 0;
+}
+
+.viz-segment {
+    -fx-background-radius: 3px;
+}
+
+.viz-segment:hover, .viz-hover-row:hover .viz-hbar {
+    -fx-opacity: 0.82;
+}
+
+/* Barre d'outils et pastilles de filtres */
+
+.ops-toolbar .segmented .toggle-button {
+    -fx-padding: 7px 14px;
+}
+
+.ops-toolbar .combo-box {
+    -fx-pref-height: 40px;
+}
+
+.export-menu {
+    -fx-padding: 9px 16px;
+    -fx-background-radius: 10px;
+}
+
+.export-menu > .label {
+    -fx-text-fill: white;
+    -fx-font-family: "Plus Jakarta Sans SemiBold";
+}
+
+.export-menu > .arrow-button > .arrow {
+    -fx-background-color: white;
+}
+
+.export-menu:hover, .export-menu:showing {
+    -fx-background-color: -fixi-primary-hover;
+}
+
+.active-chip {
+    -fx-background-color: -fixi-primary-soft;
+    -fx-background-radius: 999px;
+    -fx-padding: 3px 4px 3px 12px;
+}
+
+.active-chip-text {
+    -fx-text-fill: -fixi-primary;
+    -fx-font-family: "Plus Jakarta Sans SemiBold";
+    -fx-font-size: 12.5px;
+}
+
+.active-chip-remove {
+    -fx-background-color: transparent;
+    -fx-padding: 3px 6px;
+    -fx-background-radius: 999px;
+}
+
+.active-chip-remove .icon {
+    -fx-icon-color: -fixi-primary;
+}
+
+.active-chip-remove:hover {
+    -fx-background-color: -fixi-primary-soft-2;
+}
+
+.filter-panel {
+    -fx-padding: 20px;
+}
+
+.filter-section-title {
+    -fx-font-family: "Plus Jakarta Sans SemiBold";
+    -fx-font-size: 12px;
+    -fx-text-fill: -fixi-text-subtle;
+}
+
+.filter-panel .filter-chip {
+    -fx-font-size: 12.5px;
+    -fx-padding: 5px 11px;
+}
+
+.filter-panel .segmented .toggle-button {
+    -fx-font-size: 12.5px;
+    -fx-padding: 7px 6px;
+}
+
+.filter-panel .text-field {
+    -fx-padding: 8px 12px;
+}
+
+.filter-panel .field-with-icon {
+    -fx-padding: 8px 12px 8px 40px;
+}
+
+.filter-footer {
+    -fx-border-color: -fixi-border transparent transparent transparent;
+    -fx-padding: 14px 0 0 0;
+}
+
+.filter-result-count {
+    -fx-font-family: "Plus Jakarta Sans SemiBold";
+    -fx-text-fill: -fixi-primary;
+    -fx-font-size: 13px;
+}
+
+.filter-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.dialog-scroll {
+    -fx-background-color: transparent;
+}
+
+/* Indicateurs */
+
+.kpi-tile {
+    -fx-padding: 18px 20px;
+}
+
+.kpi-label {
+    -fx-font-family: "Plus Jakarta Sans SemiBold";
+    -fx-font-size: 13.5px;
+    -fx-text-fill: -fixi-text-muted;
+}
+
+.kpi-value {
+    -fx-font-family: "Plus Jakarta Sans ExtraBold";
+    -fx-font-size: 26px;
+}
+
+.kpi-delta {
+    -fx-font-family: "Plus Jakarta Sans";
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+    -fx-padding: 2px 8px;
+    -fx-background-radius: 999px;
+}
+
+.kpi-delta-good { -fx-background-color: -fixi-success-bg; -fx-text-fill: -fixi-success; }
+.kpi-delta-good .icon { -fx-icon-color: -fixi-success; }
+.kpi-delta-bad { -fx-background-color: -fixi-danger-bg; -fx-text-fill: -fixi-danger; }
+.kpi-delta-bad .icon { -fx-icon-color: -fixi-danger; }
+.kpi-delta-flat { -fx-background-color: -fixi-neutral-bg; -fx-text-fill: -fixi-neutral; }
+.kpi-delta-flat .icon { -fx-icon-color: -fixi-neutral; }
+
+.mini-stat {
+    -fx-padding: 14px 16px;
+}
+
+.mini-stat-value {
+    -fx-font-family: "Plus Jakarta Sans ExtraBold";
+    -fx-font-size: 18px;
+}
+
+/* Tableaux compacts (villes, historique) */
+
+.ops-table {
+    -fx-vgap: 0;
+}
+
+.ops-th {
+    -fx-font-family: "Plus Jakarta Sans SemiBold";
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -fixi-text-subtle;
+    -fx-padding: 0 8px 10px 8px;
+    -fx-border-color: transparent transparent -fixi-border transparent;
+}
+
+.ops-td {
+    -fx-padding: 11px 8px;
+    -fx-font-size: 13.5px;
+    -fx-border-color: transparent transparent #f1edf8 transparent;
+}
+
+.ops-td-num {
+    -fx-font-family: "Plus Jakarta Sans Medium";
+}
+
+.table-view .col-right .label, .table-row-cell .col-right {
+    -fx-alignment: center-right;
+}
+
+.text-success {
+    -fx-text-fill: -fixi-success;
+}
+
+/* Exports */
+
+.scope-card {
+    -fx-background-color: -fixi-surface-tint;
+}
+
+.scope-fact {
+    -fx-background-color: -fixi-surface;
+    -fx-border-color: -fixi-border;
+    -fx-background-radius: 999px;
+    -fx-border-radius: 999px;
+    -fx-padding: 6px 12px;
+    -fx-font-size: 13px;
+}
+
+.report-card .segmented .toggle-button {
+    -fx-padding: 7px 12px;
+    -fx-font-size: 13px;
+}
+
+/* Pages PDF (rendues hors écran) */
+
+.report-page {
+    -fx-background-color: white;
+    -fx-spacing: 14px;
+}
+
+.report-brand {
+    -fx-font-family: "Plus Jakarta Sans ExtraBold";
+    -fx-font-size: 18px;
+    -fx-text-fill: -fixi-primary;
+}
+
+.report-title {
+    -fx-font-family: "Plus Jakarta Sans ExtraBold";
+    -fx-font-size: 24px;
+}
+
+.report-tile, .report-section {
+    -fx-background-color: white;
+    -fx-border-color: -fixi-border;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 14px 16px;
+}
+
+.report-kpi-value {
+    -fx-font-family: "Plus Jakarta Sans ExtraBold";
+    -fx-font-size: 20px;
+}
+
+.report-delta {
+    -fx-font-family: "Plus Jakarta Sans SemiBold";
+    -fx-font-size: 12px;
+}
+
+.report-note {
+    -fx-background-color: -fixi-warning-bg;
+    -fx-text-fill: -fixi-warning;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 12px;
+}
+
+.report-th {
+    -fx-font-family: "Plus Jakarta Sans SemiBold";
+    -fx-font-size: 9.5px;
+    -fx-text-fill: -fixi-text-muted;
+    -fx-background-color: -fixi-primary-soft;
+    -fx-padding: 7px 5px;
+}
+
+.report-td {
+    -fx-font-size: 10px;
+    -fx-padding: 6px 5px;
+    -fx-border-color: transparent transparent -fixi-border transparent;
+}
+
+.report-td-alt {
+    -fx-background-color: #fbfaff;
+}
+
+.viz-bar {
+    -fx-stroke: transparent;
+}
+
+.filter-panel > .scroll-pane {
+    -fx-padding: 0 4px 0 0;
+}
+
+.filter-fields {
+    -fx-padding: 2px 10px 16px 0;
+}
+
+.ops-callout {
+    -fx-background-color: -fixi-surface-tint;
+    -fx-border-color: -fixi-border;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-padding: 12px 14px;
+}
+
+.filter-panel-dialog {
+    -fx-padding: 0;
+}
+
+.ops-table-view .table-row-cell {
+    -fx-cell-size: 52px;
+}
+
+.table-view .semibold {
+    -fx-font-family: "Plus Jakarta Sans SemiBold";
+}
+
+.ops-cell {
+    -fx-padding: 9px 8px;
+    -fx-min-height: 46px;
+    -fx-border-color: transparent transparent #f1edf8 transparent;
+}

@@ -41,6 +41,7 @@ public class ShellController {
         roleLabel.setText(switch (role) {
             case ARTISAN -> "ESPACE ARTISAN";
             case ADMINISTRATOR, SUPPORT -> "ADMINISTRATION";
+            case OPERATOR -> "ESPACE OPÉRATEUR";
             case CLIENT -> "ESPACE CLIENT";
         });
 

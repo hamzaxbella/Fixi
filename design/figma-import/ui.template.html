@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --fg: #1b1430; --muted: #5f5876; --line: #e7e1f3; --primary: #5b25c9; --ok: #15803d; --bad: #b42318; }
+  body { margin: 0; font: 13px/1.45 Inter, system-ui, sans-serif; color: var(--fg); background: #fff; }
+  header { padding: 18px 20px 12px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 4px; font-size: 16px; }
+  p { margin: 0; color: var(--muted); }
+  main { padding: 14px 20px; }
+  button { font: 600 13px Inter, system-ui, sans-serif; border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+  .primary { background: var(--primary); color: #fff; width: 100%; }
+  .primary:disabled { opacity: .5; cursor: default; }
+  .ghost { background: transparent; border: 1px solid var(--line); color: var(--fg); }
+  .status { margin: 12px 0 8px; font-weight: 600; }
+  .bar { height: 6px; background: #f1edf8; border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--primary); transition: width .15s; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
+  td { padding: 5px 4px; border-bottom: 1px solid #f1edf8; }
+  td:last-child { text-align: right; font-weight: 600; white-space: nowrap; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); } .pending { color: var(--muted); }
+  .list { max-height: 300px; overflow: auto; }
+  textarea { width: 100%; height: 90px; margin-top: 8px; font: 11px ui-monospace, monospace; display: none; }
+  .row { display: flex; gap: 8px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Fixi — import pixel-perfect</h1>
+  <p id="intro"></p>
+</header>
+<main>
+  <button id="go" class="primary">Importer dans Figma et vérifier</button>
+  <div class="status" id="status">Prêt.</div>
+  <div class="bar"><div id="bar"></div></div>
+  <div class="list"><table id="table"></table></div>
+  <div class="row">
+    <button id="copy" class="ghost" disabled>Copier la preuve (JSON)</button>
+    <button id="close" class="ghost">Fermer</button>
+  </div>
+  <textarea id="json" readonly></textarea>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+
+const screens = [];
+for (const section of DATA.sections) for (const s of section.screens) screens.push(s);
+const byFile = new Map(screens.map((s) => [s.file, s]));
+const results = new Map();
+document.getElementById('intro').textContent =
+  screens.length + ' écrans en ' + DATA.sections.length + ' sections, captures 1x issues de ' + DATA.source + '.';
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+for (const s of screens) s.bytes = b64ToBytes(s.b64);
+
+async function sha256(bytes) {
+  const d = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** Pixels RGBA bruts, sans conversion de couleur ni prémultiplication. */
+async function pixels(bytes) {
+  const bmp = await createImageBitmap(new Blob([bytes], { type: 'image/png' }),
+    { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  const c = document.createElement('canvas');
+  c.width = bmp.width;
+  c.height = bmp.height;
+  const ctx = c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' });
+  ctx.drawImage(bmp, 0, 0);
+  return { w: bmp.width, h: bmp.height, data: ctx.getImageData(0, 0, bmp.width, bmp.height).data };
+}
+
+function renderTable() {
+  const t = document.getElementById('table');
+  t.innerHTML = '';
+  for (const s of screens) {
+    const r = results.get(s.file);
+    const tr = document.createElement('tr');
+    const name = document.createElement('td');
+    name.textContent = s.id + ' · ' + s.title;
+    const res = document.createElement('td');
+    if (!r) { res.textContent = '…'; res.className = 'pending'; }
+    else if (r.pass) { res.textContent = '✓ 0 px'; res.className = 'ok'; }
+    else { res.textContent = '✗ ' + (r.sameSize ? r.diffPixels + ' px' : 'taille'); res.className = 'bad'; }
+    tr.append(name, res);
+    t.append(tr);
+  }
+}
+
+function setStatus(text, done, total) {
+  document.getElementById('status').textContent = text;
+  document.getElementById('bar').style.width = total ? (100 * done / total) + '%' : '0';
+}
+
+function stamp() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+document.getElementById('go').onclick = async () => {
+  document.getElementById('go').disabled = true;
+  results.clear();
+  renderTable();
+  setStatus('Contrôle des empreintes SHA-256…', 0, 1);
+  for (const s of screens) s.hashOk = (await sha256(s.bytes)) === s.sha256;
+  const sections = DATA.sections.map((sec) => ({
+    name: sec.name,
+    screens: sec.screens.map((s) => ({ id: s.id, title: s.title, file: s.file, width: s.width, height: s.height,
+      sha256: s.sha256, bytes: byFile.get(s.file).bytes })),
+  }));
+  parent.postMessage({ pluginMessage: { type: 'import', pageName: DATA.page, source: DATA.source,
+    generatedAt: stamp(), count: screens.length, sections } }, '*');
+};
+
+document.getElementById('close').onclick = () => parent.postMessage({ pluginMessage: { type: 'close' } }, '*');
+document.getElementById('copy').onclick = async () => {
+  const ta = document.getElementById('json');
+  ta.style.display = 'block';
+  ta.select();
+  try { await navigator.clipboard.writeText(ta.value); } catch (e) { document.execCommand('copy'); }
+  setStatus('Preuve copiée dans le presse-papiers.', 1, 1);
+};
+
+let pending = 0;
+let exportFinished = false;
+
+window.onmessage = async (event) => {
+  const msg = event.data.pluginMessage;
+  if (!msg) return;
+  if (msg.type === 'progress') {
+    setStatus('Création des cadres : ' + msg.done + ' / ' + msg.total, msg.done, msg.total);
+  } else if (msg.type === 'exported') {
+    pending++;
+    setStatus('Comparaison pixel par pixel : ' + msg.done + ' / ' + msg.total, msg.done, msg.total);
+    const s = byFile.get(msg.file);
+    const a = await pixels(s.bytes);
+    const b = await pixels(new Uint8Array(msg.bytes));
+    const sameSize = a.w === b.w && a.h === b.h;
+    let diffPixels = 0;
+    let maxDelta = 0;
+    if (sameSize) {
+      for (let i = 0; i < a.data.length; i += 4) {
+        let differs = false;
+        for (let k = 0; k < 4; k++) {
+          const d = Math.abs(a.data[i + k] - b.data[i + k]);
+          if (d) { differs = true; if (d > maxDelta) maxDelta = d; }
+        }
+        if (differs) diffPixels++;
+      }
+    }
+    results.set(msg.file, { id: s.id, title: s.title, file: s.file, width: a.w, height: a.h, sha256: s.sha256,
+      hashOk: s.hashOk, sameSize, diffPixels, maxDelta, exportedSize: b.w + 'x' + b.h,
+      pass: sameSize && diffPixels === 0 && s.hashOk });
+    renderTable();
+    pending--;
+    if (exportFinished && pending === 0) finish();
+  } else if (msg.type === 'exportDone') {
+    exportFinished = true;
+    if (pending === 0) finish();
+  } else if (msg.type === 'proofWritten') {
+    setStatus((msg.ok ? '✓ ' : '✗ ') + msg.identical + ' / ' + msg.total +
+      ' écrans identiques au pixel près. Rapport écrit sur la page.', 1, 1);
+    document.getElementById('copy').disabled = false;
+  } else if (msg.type === 'error') {
+    setStatus('Erreur : ' + msg.message, 0, 1);
+    document.getElementById('go').disabled = false;
+  }
+};
+
+function finish() {
+  exportFinished = false;
+  const list = screens.map((s) => results.get(s.file));
+  const verifiedAt = stamp();
+  document.getElementById('json').value = JSON.stringify({ page: DATA.page, verifiedAt,
+    identical: list.filter((r) => r.pass).length, total: list.length, results: list }, null, 2);
+  setStatus('Écriture du rapport sur la page…', 1, 1);
+  parent.postMessage({ pluginMessage: { type: 'verified', verifiedAt, results: list } }, '*');
+}
+
+renderTable();
+</script>
+</body>
+</html>

@@ -27,10 +27,13 @@ public class User {
         this.roles = EnumSet.of(role);
     }
 
-    /** Rôle principal, utilisé pour choisir l'espace affiché (client, artisan ou administration). */
+    /** Rôle principal, utilisé pour choisir l'espace affiché (client, artisan, opérateur ou administration). */
     public Role getPrimaryRole() {
         if (roles.contains(Role.ADMINISTRATOR)) {
             return Role.ADMINISTRATOR;
+        }
+        if (roles.contains(Role.OPERATOR)) {
+            return Role.OPERATOR;
         }
         if (roles.contains(Role.ARTISAN)) {
             return Role.ARTISAN;

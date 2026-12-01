@@ -37,6 +37,7 @@ public class MockStore {
     public static final String CLIENT_ID = "u-client-sarah";
     public static final String ARTISAN_ID = "u-art-ahmed";
     public static final String ADMIN_ID = "u-admin";
+    public static final String OPERATOR_ID = "u-operator";
 
     final Map<String, User> users = new HashMap<>();
     final Map<String, String> passwordHashes = new HashMap<>();
@@ -112,6 +113,7 @@ public class MockStore {
         ahmed.setPhone("+212661234567");
         addUser(ahmed);
         addUser(new User(ADMIN_ID, "Équipe Fixi", "admin@fixi.ma", Role.ADMINISTRATOR));
+        addUser(new User(OPERATOR_ID, "Yasmine Alaoui", "operateur@fixi.ma", Role.OPERATOR));
     }
 
     private void addUser(User user) {

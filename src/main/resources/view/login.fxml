@@ -69,6 +69,7 @@
                 <FlowPane hgap="8" vgap="8">
                     <Button text="Client" styleClass="demo-account" onAction="#fillClient"/>
                     <Button text="Artisan" styleClass="demo-account" onAction="#fillArtisan"/>
+                    <Button text="Opérateur" styleClass="demo-account" onAction="#fillOperator"/>
                     <Button text="Administrateur" styleClass="demo-account" onAction="#fillAdmin"/>
                 </FlowPane>
             </VBox>

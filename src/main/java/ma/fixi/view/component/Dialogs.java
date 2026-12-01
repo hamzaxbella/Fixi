@@ -38,10 +38,15 @@ public final class Dialogs {
 
     /** Dialogue générique : titre, contenu libre, boutons en bas à droite. */
     public static Handle show(Node anyNode, String title, Node content, List<Button> actions) {
+        return show(anyNode, title, content, actions, 480);
+    }
+
+    /** Variante avec une largeur maximale choisie (formulaires plus larges). */
+    public static Handle show(Node anyNode, String title, Node content, List<Button> actions, double maxWidth) {
         StackPane root = (StackPane) anyNode.getScene().getRoot();
         VBox card = new VBox(16);
         card.getStyleClass().add("dialog-card");
-        card.setMaxWidth(480);
+        card.setMaxWidth(maxWidth);
         card.setMaxHeight(StackPane.USE_PREF_SIZE);
         Label heading = Ui.label(title, "dialog-title");
         heading.setWrapText(true);
