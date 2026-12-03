@@ -22,7 +22,8 @@ import ma.fixi.view.Route;
  * Outil de développement : parcourt tous les écrans et enregistre une capture PNG de chacun,
  * puis ferme l'application. Utile pour vérifier l'interface sans cliquer partout.
  *
- * <p>Lancement : {@code FIXI_SCREENSHOTS=/chemin/dossier mvn javafx:run}</p>
+ * <p>Lancement : {@code FIXI_SCREENSHOTS=/chemin/dossier mvn javafx:run}. Avec {@code FIXI_SVG=1}, chaque écran
+ * est aussi exporté en SVG vectoriel ({@link SvgExporter}) pour l'import éditable dans Figma.</p>
  */
 public class ScreenshotTour {
 
@@ -177,6 +178,14 @@ public class ScreenshotTour {
     }
 
     private void save(String name) {
+        if (System.getenv("FIXI_SVG") != null) {
+            // Copie vectorielle éditable (import Figma) de l'écran, juste avant la capture PNG.
+            try {
+                Files.writeString(outputDir.resolve(name + ".svg"), SvgExporter.export(scene));
+            } catch (IOException | RuntimeException e) {
+                System.err.println("Export SVG impossible : " + name + " — " + e);
+            }
+        }
         WritableImage image = scene.snapshot(null);
         int w = (int) image.getWidth();
         int h = (int) image.getHeight();
